@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Contratos - Departamento de Antioquia</title>
+    
+    <!-- Tipografía Institucional -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- CSS Modular -->
+    <link rel="stylesheet" href="css/institutional.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+
+</head>
+<body>
+    <!-- Contenedor principal donde se inyecta todo el HTML dinámico -->
+    <div id="app">
+        <!-- Loading inicial elegante -->
+        <div class="loading-container">
+            <div class="loading-content">
+                <div class="institutional-brand">
+                    <div class="brand-icon-placeholder">🏛️</div>
+                    <h2>Departamento de Antioquia</h2>
+                    <p>Sistema de Gestión de Contratos</p>
+                </div>
+                <div class="loading-animation">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p>Conectando con el sistema...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Módulos JavaScript -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/contracts-manager.js"></script>
+    
+    <!-- Variable global para Lucide -->
+    <script>
+        window.lucideLoaded = false;
+        window.lucide = null;
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" 
+            onload="window.lucideLoaded = true; console.log('✅ Lucide cargado');"
+            onerror="console.error('❌ Error cargando Lucide');">
+    </script>
+    
+    <!-- Inicialización de la aplicación -->
+    <script>
+        // Función helper para crear iconos de forma segura
+        function safeCreateIcons() {
+            if (window.lucideLoaded && typeof lucide !== 'undefined' && lucide.createIcons) {
+                try {
+                    lucide.createIcons();
+                } catch (error) {
+
+                }
+            } 
+        }
+        
+        // Función para esperar a que Lucide esté disponible
+        function waitForLucide() {
+            return new Promise((resolve) => {
+                if (window.lucideLoaded && typeof lucide !== 'undefined') {
+                    resolve();
+                    return;
+                }
+                
+                let attempts = 0;
+                const maxAttempts = 50; // 5 segundos máximo
+                
+                const checkLucide = () => {
+                    attempts++;
+                    
+                    if (window.lucideLoaded && typeof lucide !== 'undefined') {
+
+                        resolve();
+                    } else if (attempts >= maxAttempts) {
+
+                        resolve();
+                    } else {
+                        setTimeout(checkLucide, 100);
+                    }
+                };
+                
+                checkLucide();
+            });
+        }
+        
+        // Punto de entrada principal
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+
+                
+                // Esperar a que Lucide esté disponible
+                await waitForLucide();
+                
+                // Crear iconos iniciales de forma segura
+                safeCreateIcons();
+                
+                // Inicializar Firebase
+                initializeFirebase();
+                
+                // Inicializar sistema de autenticación
+                Auth.init();
+                
+                
+            } catch (error) {
+                showCriticalError(error);
+            }
+        });
+        
+        // Función para mostrar errores críticos
+        function showCriticalError(error) {
+            const appContainer = document.getElementById('app');
+            if (appContainer) {
+                appContainer.innerHTML = `
+                    <div style="
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        height: 100vh;
+                        padding: 2rem;
+                        text-align: center;
+                        background: linear-gradient(135deg, #018d38 0%, #0b5640 100%);
+                        color: white;
+                        font-family: 'Prompt', sans-serif;
+                    ">
+                        <div style="
+                            background: rgba(255, 255, 255, 0.1);
+                            padding: 3rem;
+                            border-radius: 1rem;
+                            backdrop-filter: blur(10px);
+                            max-width: 500px;
+                        ">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">⚠️</div>
+                            <h2 style="margin-bottom: 1rem; font-size: 1.5rem;">Error del Sistema</h2>
+                            <p style="margin-bottom: 2rem; opacity: 0.9;">
+                                No se pudo inicializar el sistema. Verifica tu conexión a internet y recarga la página.
+                            </p>
+                            <button onclick="location.reload()" style="
+                                background: #018d38;
+                                color: white;
+                                border: none;
+                                padding: 0.75rem 2rem;
+                                border-radius: 0.5rem;
+                                font-family: 'Prompt', sans-serif;
+                                font-weight: 600;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            " onmouseover="this.style.background='#0b5640'" onmouseout="this.style.background='#018d38'">
+                                🔄 Recargar Sistema
+                            </button>
+                            <div style="margin-top: 2rem; font-size: 0.875rem; opacity: 0.7;">
+                                Error: ${error.message || 'Error desconocido'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Función global para crear iconos (usada por otros módulos)
+        window.createIconsSafely = safeCreateIcons;
+    </script>
+</body>
+</html>

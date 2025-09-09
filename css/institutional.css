@@ -1,0 +1,299 @@
+/* institutional.css - Identidad Visual Departamento de Antioquia */
+
+/* ===== VARIABLES CSS INSTITUCIONALES ===== */
+:root {
+    /* Colores Primarios */
+    --verde-antioquia: #018d38;
+    --verde-oscuro: #0b5640;
+    --blanco: #ffffff;
+    
+    /* Colores Secundarios */
+    --azul-principal: #3561ab;
+    --azul-claro: #8fcaf0;
+    --naranja: #f28e18;
+    --rojo: #c90b15;
+    --amarillo: #ffde00;
+    --marron-oscuro: #8e5f00;
+    --marron-claro: #b0942b;
+    
+    /* Colores Adicionales */
+    --morado: #8b4a97;
+    --morado-oscuro: #33245c;
+    --crema: #f7dcc7;
+    --verde-menta: #3af9a2;
+    
+    /* Grises del Sistema */
+    --gris-claro: #f8f9fa;
+    --gris-medio: #6c757d;
+    --gris-oscuro: #343a40;
+    --gris-borde: #dee2e6;
+    
+    /* Tipografía */
+    --font-primary: 'Prompt', sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Tamaños de Fuente */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.5rem;      /* 24px */
+    --text-3xl: 1.875rem;    /* 30px */
+    
+    /* Espaciado */
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    
+    /* Bordes y Sombras */
+    --border-radius: 0.375rem;
+    --border-radius-lg: 0.5rem;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    
+    /* Transiciones */
+    --transition-base: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+}
+
+/* ===== RESET Y BASE ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--gris-oscuro);
+    background-color: var(--gris-claro);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== TIPOGRAFÍA INSTITUCIONAL ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    color: var(--verde-oscuro);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+h5 { font-size: var(--text-base); }
+h6 { font-size: var(--text-sm); }
+
+.text-institutional {
+    color: var(--verde-antioquia);
+    font-weight: var(--font-weight-semibold);
+}
+
+.text-muted {
+    color: var(--gris-medio);
+}
+
+.text-small {
+    font-size: var(--text-sm);
+}
+
+.text-xs {
+    font-size: var(--text-xs);
+}
+
+/* ===== ESTADOS DE CONTRATOS ===== */
+.status-en-ejecucion {
+    background-color: var(--verde-antioquia);
+    color: var(--blanco);
+}
+
+.status-por-liquidar {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+}
+
+.status-suspendido {
+    background-color: var(--naranja);
+    color: var(--blanco);
+}
+
+.status-liquidado {
+    background-color: var(--morado);
+    color: var(--blanco);
+}
+
+.status-terminado {
+    background-color: var(--amarillo);
+    color: var(--gris-oscuro);
+}
+
+.status-anulado {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+
+.status-en-estructuracion {
+    background-color: var(--azul-claro);
+    color: var(--gris-oscuro);
+}
+
+.status-en-perfeccionamiento {
+    background-color: var(--marron-claro);
+    color: var(--blanco);
+}
+
+/* ===== UTILIDADES DE COLOR ===== */
+.bg-verde-antioquia { background-color: var(--verde-antioquia); }
+.bg-verde-oscuro { background-color: var(--verde-oscuro); }
+.bg-azul-principal { background-color: var(--azul-principal); }
+.bg-blanco { background-color: var(--blanco); }
+.bg-gris-claro { background-color: var(--gris-claro); }
+
+.text-verde-antioquia { color: var(--verde-antioquia); }
+.text-verde-oscuro { color: var(--verde-oscuro); }
+.text-azul-principal { color: var(--azul-principal); }
+.text-blanco { color: var(--blanco); }
+
+/* ===== LOADING INICIAL ===== */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: var(--blanco);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--gris-claro);
+    border-top: 4px solid var(--verde-antioquia);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+    color: var(--gris-medio);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ===== ERROR CONTAINER MEJORADO ===== */
+.error-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, var(--gris-claro) 0%, #e9ecef 100%);
+}
+
+.error-content {
+    text-align: center;
+    max-width: 500px;
+    background: var(--blanco);
+    padding: var(--spacing-2xl);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.error-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--rojo);
+    margin-bottom: var(--spacing-lg);
+}
+
+.error-container h2 {
+    color: var(--rojo);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--text-xl);
+}
+
+.error-container p {
+    color: var(--gris-medio);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+/* ===== ICONOS EN BOTONES ===== */
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--spacing-xs);
+}
+
+/* ===== BOTONES BASE ===== */
+.btn-primary {
+    background-color: var(--verde-antioquia);
+    color: var(--blanco);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius);
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.btn-primary:hover {
+    background-color: var(--verde-oscuro);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===== FOCUS STATES ===== */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--verde-antioquia);
+    outline-offset: 2px;
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
